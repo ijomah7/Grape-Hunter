@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>Grape Hunter | Loogan v0.2</title>
+<!doctype html><meta charset=utf-8><title>Grape Hunter | Loogan v0.3</title>
 <style>
 body{margin:0;overflow:hidden;background:#17375c;color:white;font:700 15px system-ui}canvas{display:block}#ui{position:absolute;inset:0;pointer-events:none;text-shadow:0 2px 4px #162139}aside,footer,#radar,#hint{position:absolute;background:#121435ce;border:1px solid #ffffff40;border-radius:16px;padding:14px 20px}aside{top:3%;left:2%;min-width:200px}b{color:#ffdb51}progress{accent-color:#5dffc4;display:block;width:100%;margin:6px 0}#radar{right:2%;top:3%;border-radius:50%;padding:4px}footer,#hint{left:50%;transform:translateX(-50%);white-space:nowrap;bottom:3%;font-size:clamp(10px,1.25vw,16px)}#hint{bottom:14%;color:#fff5ac;padding:7px 15px}#aim{position:absolute;border:3px solid #afffeb;width:17px;height:17px;border-radius:50%;box-shadow:0 0 8px #074457;transform:translate(-50%,-50%)}#menu{position:absolute;inset:0;padding:7vh 6vw;background:linear-gradient(90deg,#100d2df7,#1f1046d9 32%,transparent 69%);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}#menu[hidden]{display:none}h1{font:1000 italic min(8vw,12vh)/.83 Arial;margin:.25em 0;color:#ffda42;text-shadow:0 .065em #ba5318,0 .13em #230f40;letter-spacing:-.06em}span{color:#df8aff;text-shadow:0 .065em #7324ba,0 .13em #230f40}small{color:#9dffde;letter-spacing:.22em}p{max-width:385px;width:40vw;font-size:clamp(12px,1.4vw,19px);line-height:1.5}button{padding:15px 30px;background:#ffdc49;border:0;border-radius:12px;font:900 italic 19px Arial;color:#231345;cursor:pointer;box-shadow:0 5px #c76b21}button:hover{background:white}
 aside{border-left:5px solid #66ffd0;border-radius:6px;background:linear-gradient(105deg,#151e45ed,#211a4199)}
@@ -11,7 +11,7 @@ kbd{font:bold 13px Arial;padding:3px 6px;background:#fffcf4;color:#171738;text-s
 #gallery{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#130924aa,transparent 23%,transparent 68%,#120d29d9);padding:4vh 4vw}#gallery h2{margin:0;font:900 italic 36px Arial}#gallery nav{position:absolute;bottom:4%;left:0;right:0;text-align:center}#gallery button,#inspect{pointer-events:auto;background:#231740e8;color:white;font:800 14px system-ui;padding:11px 16px;margin:4px;box-shadow:none;border:1px solid #ffffff44}#gallery button.chosen,#gallery button:hover,#inspect:hover{color:#201138;background:#ffda62}#inspect{margin:14px 0}#return{position:absolute;right:4%;top:4%}
 </style>
 <div id="ui" hidden><aside><b id="region"></b><progress max="100" id="hp"></progress><div id="score"></div></aside><canvas id="radar" width="142" height="142"></canvas><div id="aim"></div><div id="hint"></div><footer></footer></div>
-<div id="menu"><small>GRAPE DAO　 /　 SKY TRAIL　 /　 v0.2</small><h1><span>GRAPE</span><br>HUNTER</h1><p id="story">Glide through five sky rings or swing down into the valley. Gather 15 grape bunches, then defeat the Shadow Gorilla at the golden beacon.</p><p>WASD to move · Mouse to look · Shift to sprint<br>Hold Space to jump and glide · E to swing<br>T to return to the ridge · P to pause · M for sound</p><button>Launch adventure</button><button id="inspect">Inspect Loogan ↗</button></div>
+<div id="menu"><small>GRAPE DAO　 /　 SUNBLOOM TRAIL　 /　 v0.3</small><h1><span>GRAPE</span><br>HUNTER</h1><p id="story">Glide through the rings or swing into the valley. Land on sunblooms marked in orange to launch again. Gather 15 grape bunches, then defeat the Shadow Gorilla at the golden beacon.</p><p>WASD to move · Mouse to look · Shift to sprint<br>Hold Space to jump and glide · E to swing<br>T to return to the ridge · P to pause · M for sound</p><button>Launch adventure</button><button id="inspect">Inspect Loogan ↗</button></div>
 <div id="gallery" hidden><small>CHARACTER STUDIO　/　02</small><h2>LOOGAN</h2><button id="return">Back to menu</button><nav><small>DRAG TO TURN</small><br><button class="chosen" data-motion="Idle">Idle</button><button data-motion="Run">Run</button><button data-motion="Swing">Swing</button><button data-motion="Glide">Glide</button><button id="spin">Stop rotation</button></nav></div>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -300,12 +300,12 @@ varying vec3 w;uniform float clock;uniform sampler2D reflectMap;uniform mat4 ref
 void main(){
 vec2 q=w.xz;float edge=abs(q.x-32.-16.*sin(.047*q.y));
 
-float a=sin(q.x*2.3+sin(q.y*1.5+clock))*.57+sin(q.y*4.6-clock*2.2+q.x)*.24+sin(q.y*8.+sin(q.x*4.)-clock*3.)*.14;
+q+=vec2(.53*sin(.7*q.y+.38*clock)+.27*cos(q.x+.9*q.y),.64*sin(.54*q.x+.37*q.y-.41*clock)+.22*cos(1.23*q.x-.75*q.y));float a=sin(q.x*2.3+sin(q.y*1.5+clock))*.57+sin(q.y*4.6-clock*2.2+q.x)*.24+sin(q.y*8.+sin(q.x*4.)-clock*3.)*.14;
 float b=cos(q.y*2.7-clock+sin(q.x*1.4))*.56+cos(q.x*4.8+clock*1.8)*.27;
 vec3 N=normalize(vec3(.087*b,1.,.103*a));
 vec3 V=normalize(cameraPosition-w),R=reflect(-V,N);
 float fres=pow(1.-max(dot(N,V),0.),3.);
-float shore=smoothstep(4.,8.2,edge+.25*b);
+float shore=smoothstep(4.,8.2,edge+.25*b)*(1.-smoothstep(10.,15.,edge));
 float skyMix=smoothstep(.0,.36,R.y+.08*sin(R.x*36.));
 vec3 sky=mix(vec3(.082,.15,.25),vec3(1.,.52,.37),skyMix);
 vec3 col=mix(vec3(.017,.19,.29),vec3(.19,.76,.71),shore*.86+.078*a+.09);
@@ -317,9 +317,9 @@ col=mix(col,mix(sky,reflected,amount*.85),.16+.49*fres);
 col+=vec3(.01,.08,.095);
 
 float glint=pow(max(dot(R,normalize(vec3(.34,.19,-.94))),0.),135.);
-col+=vec3(1.,.76,.41)*glint;
+col+=vec3(.75,.51,.27)*glint;
 col+=.16*vec3(.45,.99,1.)*smoothstep(.78,.91,a)*shore;
-col+=vec3(.37,.4,.33)*smoothstep(.965,1.,shore)*smoothstep(.16,.62,b+.32);
+col+=vec3(.24,.31,.29)*smoothstep(.935,1.,shore)*smoothstep(.38,.71,b+.25*a);
 gl_FragColor=vec4(mix(col,vec3(.71,.54,.71),smoothstep(34.,130.,distance(cameraPosition,w))),1.);
 }`})
 water.material=waterMat
@@ -669,6 +669,49 @@ function animate(g,a,s){
  if(m.name.startsWith('wing')){m.rotation.z=sign*(.12+sin(t*7)*.52+.12*sin(t*14));m.rotation.x=.14*cos(t*7)}
  if(m.name.startsWith('arm'))m.rotation.x=g===hero&&anchor?2.95:g===hero&&ring.visible?1.8:-sign*a*s
  if(m.name.startsWith('leg'))m.rotation.x=sign*a*s}}
+const blooms=[],petals=new T.InstancedMesh(new T.SphereGeometry(1,12,8),new T.MeshStandardMaterial({roughness:.68}),72)
+scene.add(petals)
+let petalIndex=0,bloomCount=0
+for(const [x,z] of [[0,-13],[-15,-48],[4,-82]]){
+ const pos=new V(x,floor(x,z),z)
+ const core=mesh(new T.SphereGeometry(1,24,10),new T.MeshStandardMaterial({color:0xffbf31,emissive:0xef5800,emissiveIntensity:.45}))
+ core.position.copy(pos);core.scale.set(1.38,.35,1.38)
+ const halo=mesh(new T.TorusGeometry(1.65,.048,6,40),new T.MeshBasicMaterial({color:0xffed87}))
+ halo.rotation.x=PI/2
+ for(let j=0;j<24;j++){
+  let a=j*PI/6+(j>=12?.27:0),outer=j<12,radius=outer?2.05:1.53
+  let leaf=new T.Object3D()
+  leaf.position.set(x+sin(a)*radius,pos.y+(outer?.13:.29),z+cos(a)*radius)
+  leaf.rotation.set(outer?-.21:-.32,a,0,'YXZ')
+  leaf.scale.set(outer?.76:.55,.21,outer?1.53:1.14)
+  leaf.updateMatrix();petals.setMatrixAt(petalIndex,leaf.matrix)
+  petals.setColorAt(petalIndex++,new T.Color(outer?0xb81971:j%2?0xff5770:0xff8760))
+ }
+ blooms.push({pos,core,halo,ready:0,used:false})
+}
+function bloomStep(){
+ for(let b of blooms){
+  const d=hypot(p.x-b.pos.x,p.z-b.pos.z),height=p.y-b.pos.y
+  if(d>2.65||height>1.05||height< -1.5||vel.y>0||anchor||t<b.ready)continue
+  b.ready=t+2.8;ground=false;gliding=false;vel.y=31;landing=0
+  tone(285,1130,.44,.26)
+  if(!b.used){
+   b.used=true;bloomCount++;total+=2;energy+=2
+   b.halo.material.color.setHex(0x79ffcf)
+   say('Sunbloom '+bloomCount+'/3   +2 grapes   •   Hold Space to glide')
+  }else say('Hold Space to glide')
+ }
+}
+function drawBlooms(dotBloom){
+ for(let b of blooms){
+  let phase=(t*.77)%1
+  b.halo.position.copy(b.pos);b.halo.position.y+=.65+phase*2.3
+  b.halo.scale.setScalar(1.25-phase*.95)
+  b.core.scale.y=.36+.06*sin(t*5)+.55*max(0,1-(t-b.ready+2.8)*3)
+  dotBloom(b)
+ }
+}
+
 function step(dt){
  t+=dt;cd-=dt;dash-=dt;power-=dt;hurt-=dt;slam-=dt
  yaw+=((keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0))*dt*2.3
@@ -684,7 +727,7 @@ function step(dt){
  if(p.y>anchor.y-.7||vel.length()<2)release()}
  p.x=clamp(p.x,-147,147);p.z=clamp(p.z,-147,147)
  for(let b of near()){let u=p.x-b.x,w=p.z-b.z,d=hypot(u,w)||.01,R=b.w+.65;if(d<R&&p.y<b.h){p.x=b.x+R*u/d;p.z=b.z+R*w/d}}
- let h=floor(p.x,p.z);if(onBridge(p.x,p.y,p.z))h=max(h,deck(p.x));if(ground&&p.y-h<.22&&vel.y<=0&&!anchor)p.y=h;if(!ground&&p.y<=h+.015&&vel.y< -4)landing=1;ground=p.y<=h+.015&&vel.y<=0;if(ground){p.y=h;vel.y=0}
+ let h=floor(p.x,p.z);if(onBridge(p.x,p.y,p.z))h=max(h,deck(p.x));if(ground&&p.y-h<.22&&vel.y<=0&&!anchor)p.y=h;if(!ground&&p.y<=h+.015&&vel.y< -4)landing=1;ground=p.y<=h+.015&&vel.y<=0;if(ground){p.y=h;vel.y=0}bloomStep();
  let speedNow=hypot(vel.x,vel.z)
  if(speedNow>.5){let a=Math.atan2(-vel.x,-vel.z)-hero.rotation.y;hero.rotation.y+=Math.atan2(sin(a),cos(a))*min(1,dt*15)}
  let turn=Math.atan2(sin(Math.atan2(-vel.x,-vel.z)-hero.rotation.y),cos(Math.atan2(-vel.x,-vel.z)-hero.rotation.y))
@@ -837,6 +880,7 @@ function render(){
  function dot(q,color,size){let x=q.x-p.x,z=q.z-p.z,d=max(80,hypot(x,z));radar.fillStyle=color;radar.beginPath();radar.arc(71+61*(x*cos(yaw)-z*sin(yaw))/d,71+61*(x*sin(yaw)+z*cos(yaw))/d,size,0,7);radar.fill()}
  dot(new V(-25,0,32),"#71ffc6",3.5);dot(new V(25,0,32),"#71ffc6",3.5);dot(falls.position,"#42edff",4);for(let f of fruit)if(!f.userData.taken&&p.distanceTo(f.position)<80)dot(f.position,'#e279ff',2)
  for(let f of foes)if(f.hp>0)dot(f.g.position,f.big?'#ffdc36':'#ff625a',f.big?5:3)
+ drawBlooms(b=>{dot(b.pos,"#481639",5);dot(b.pos,b.used?"#79ffcf":"#ff9033",3.8)})
  radar.fillStyle='white';radar.beginPath();radar.moveTo(71,62);radar.lineTo(65,77);radar.lineTo(77,77);radar.fill()
  }
  windMix();atmosphere.value=moment;flightVisuals();grapeLeaves();flow();lighting();breeze.value=moment;reflectRiver();r.render(scene,cam)
