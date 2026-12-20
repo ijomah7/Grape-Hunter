@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>Grape Hunter | Loogan v0.6</title>
+<!doctype html><meta charset=utf-8><title>Grape Hunter | Loogan v0.7</title>
 <style>
 body{margin:0;overflow:hidden;background:#17375c;color:white;font:700 15px system-ui}canvas{display:block}#ui{position:absolute;inset:0;pointer-events:none;text-shadow:0 2px 4px #162139}aside,footer,#radar,#hint{position:absolute;background:#121435ce;border:1px solid #ffffff40;border-radius:16px;padding:14px 20px}aside{top:3%;left:2%;min-width:200px}b{color:#ffdb51}progress{accent-color:#5dffc4;display:block;width:100%;margin:6px 0}#radar{right:2%;top:3%;border-radius:50%;padding:4px}footer,#hint{left:50%;transform:translateX(-50%);white-space:nowrap;bottom:3%;font-size:clamp(10px,1.25vw,16px)}#hint{bottom:14%;color:#fff5ac;padding:7px 15px}#aim{position:absolute;border:3px solid #afffeb;width:17px;height:17px;border-radius:50%;box-shadow:0 0 8px #074457;transform:translate(-50%,-50%)}#menu{position:absolute;inset:0;padding:7vh 6vw;background:linear-gradient(90deg,#100d2df7,#1f1046d9 32%,transparent 69%);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}#menu[hidden]{display:none}h1{font:1000 italic min(8vw,12vh)/.83 Arial;margin:.25em 0;color:#ffda42;text-shadow:0 .065em #ba5318,0 .13em #230f40;letter-spacing:-.06em}span{color:#df8aff;text-shadow:0 .065em #7324ba,0 .13em #230f40}small{color:#9dffde;letter-spacing:.22em}p{max-width:385px;width:40vw;font-size:clamp(12px,1.4vw,19px);line-height:1.5}button{padding:15px 30px;background:#ffdc49;border:0;border-radius:12px;font:900 italic 19px Arial;color:#231345;cursor:pointer;box-shadow:0 5px #c76b21}button:hover{background:white}
 aside{border-left:5px solid #66ffd0;border-radius:6px;background:linear-gradient(105deg,#151e45ed,#211a4199)}
@@ -10,9 +10,9 @@ kbd{font:bold 13px Arial;padding:3px 6px;background:#fffcf4;color:#171738;text-s
 
 #gallery{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#130924aa,transparent 23%,transparent 68%,#120d29d9);padding:4vh 4vw}#gallery h2{margin:0;font:900 italic 36px Arial}#gallery nav{position:absolute;bottom:4%;left:0;right:0;text-align:center}#gallery button,#inspect{pointer-events:auto;background:#231740e8;color:white;font:800 14px system-ui;padding:11px 16px;margin:4px;box-shadow:none;border:1px solid #ffffff44}#gallery button.chosen,#gallery button:hover,#inspect:hover{color:#201138;background:#ffda62}#inspect{margin:14px 0}#return{position:absolute;right:4%;top:4%}
 #boss,#danger{position:absolute;left:50%;transform:translateX(-50%);font:900 14px system-ui;letter-spacing:1px;text-align:center;border-radius:10px;padding:8px 18px;white-space:nowrap}#boss{top:4%;background:#1a0c30e8;color:#ffdb94}#boss progress{display:block;width:26vw;height:9px;margin-top:5px;accent-color:#ff445e}#boss progress::-webkit-progress-value{background:#ff4871}#danger{top:23%;background:#9d1833;color:white;border:2px solid #ffb448}
-</style>
-<div id="ui" hidden><div id="boss" hidden><b id="bossLabel"></b><progress id="bossHealth" max="6"></progress></div><div id="danger" hidden></div><aside><b id="region"></b><progress max="100" id="hp"></progress><div id="score"></div></aside><canvas id="radar" width="142" height="142"></canvas><div id="aim"></div><div id="hint"></div><footer></footer></div>
-<div id="menu"><small>GRAPE DAO　 /　 CANOPY　 /　 v0.6</small><h1><span>GRAPE</span><br>HUNTER</h1><p id="story">Glide through the rings or swing into the valley. Dodge out of attack circles, then smash with F. Gather 15 grape bunches, then defeat the Shadow Gorilla at the golden beacon.</p><p>WASD + Q to dodge · Mouse to look · Shift to sprint<br>Hold Space to jump and glide · E to swing<br>T to return to the ridge · P to pause · M for sound</p><button>Launch adventure</button><button id="inspect">Inspect Loogan ↗</button></div>
+#duel,#lake{display:inline-block;font-size:15px;padding:12px 17px;background:#54e3d2;margin:6px}#capture,#focus{position:absolute;transform:translate(-50%,-50%)}#capture{top:9%;left:50%;padding:9px 15px;border-radius:9px;background:#15162dcc;color:#cbff73;font:900 14px system-ui}#focus{border:2px solid #acff56;border-radius:50%;width:29px;height:29px;box-shadow:0 0 6px #00291b}#duel{background:#bdff64}@media(max-width:850px){footer{transform:scale(.75);transform-origin:bottom center}#menu{max-height:96vh;overflow:auto}}#menu{max-height:98vh;overflow-y:auto;box-sizing:border-box;justify-content:safe center}#menu h1{font-size:min(11vh,8vw);margin:8px 0}#menu p{margin:8px 0;line-height:1.35}#menu button{margin:5px 0;padding:10px 16px}#menu #inspect{margin:5px 0}</style>
+<div id="ui" hidden><div id="boss" hidden><b id="bossLabel"></b><progress id="bossHealth" max="6"></progress></div><div id="danger" hidden></div><div id="capture" hidden></div><div id="focus" hidden></div><aside><b id="region"></b><progress max="100" id="hp"></progress><div id="score"></div></aside><canvas id="radar" width="142" height="142"></canvas><div id="aim"></div><div id="hint"></div><footer></footer></div>
+<div id="menu"><small>GRAPE DAO　 /　 LAGOON　 /　 v0.7</small><h1><span>GRAPE</span><br>HUNTER</h1><p id="story">Glide through the rings or swing into the valley. Dodge out of attack circles, then smash with F. Gather 15 grape bunches, then defeat the Shadow Gorilla at the golden beacon.</p><p>C or left click to fire • X or right click to blast<br>WASD + Q to dodge · Mouse to look · Shift to sprint<br>Hold Space to jump and glide · E to swing<br>B for battle • L for lagoon • T for ridge · P to pause · M for sound</p><button>Launch adventure</button><button id="duel">Relic battle</button><button id="lake">Visit Jade Lagoon</button><button id="inspect">Inspect Loogan ↗</button></div>
 <div id="gallery" hidden><small>CHARACTER STUDIO　/　02</small><h2>LOOGAN</h2><button id="return">Back to menu</button><nav><small>DRAG TO TURN</small><br><button class="chosen" data-motion="Idle">Idle</button><button data-motion="Run">Run</button><button data-motion="Swing">Swing</button><button data-motion="Glide">Glide</button><button data-motion="Smash">Smash</button><button id="spin">Stop rotation</button></nav></div>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -60,7 +60,19 @@ let seed=312,rand=()=> (seed=seed*16807%2147483647)/2147483647
 scene.background=new T.Color(0x82daff);scene.fog=new T.FogExp2(0xc18dbc,.009)
 let sun=new T.DirectionalLight(0xffb26a,3.4);sun.position.set(-32,54,23);scene.add(sun,new T.HemisphereLight(0xffdfea,0xc09aea,1.55))
 function mesh(geo,mat){let o=new T.Mesh(geo,mat);scene.add(o);return o}
-const ridge=(x,z)=>Math.min(1,Math.max(0,(z-113)/11))*Math.min(1,Math.max(0,(23-abs(x))/9));const river=z=>32+16*sin(z*.047),H=(x,z)=>{let d=abs(x-river(z)),a=clamp((d-4)/10,0,1);return 31.6*ridge(x,z)+(1-ridge(x,z))*(-1.3+a*(4+2.5*sin(x*.047)*cos(z*.038)+1.35*sin(z*.077+x*.02)+.7*cos(x*.13+z*.067)))}
+const ridge=(x,z)=>Math.min(1,Math.max(0,(z-113)/11))*Math.min(1,Math.max(0,(23-abs(x))/9));const river=z=>32+16*sin(z*.047),original=(x,z)=>{let d=abs(x-river(z)),a=clamp((d-4)/10,0,1);return 31.6*ridge(x,z)+(1-ridge(x,z))*(-1.3+a*(4+2.5*sin(x*.047)*cos(z*.038)+1.35*sin(z*.077+x*.02)+.7*cos(x*.13+z*.067)))}
+function basin(x,z){return Math.hypot((x+94)*.91,z+46)}
+function daylight(x,z){return 1-T.MathUtils.smoothstep(basin(x,z),67,98)}
+function H(x,z){
+ const d=basin(x,z),m=daylight(x,z)
+ if(!m)return original(x,z)
+ const shore=d-37+1.8*sin(x*.24)+1.1*cos(z*.38)+.8*sin(x*.51+z*.32)
+ const island=8.2-hypot(x+105,z+50)
+ let y=max(-2.3,shore*.205+max(0,d-47)*(.27+.17*sin(x*.078)+.095*cos(z*.14)),min(4.7,island*1.4))
+ const k=T.MathUtils.smoothstep(hypot(x+68,max(0,abs(z-17)-8)),8,16);return (3+3.8*T.MathUtils.smoothstep(z,17,25))*(1-k)+k*(original(x,z)*(1-m)+y*m)
+}
+const day={value:0}
+
 let land=new T.PlaneGeometry(350,350,210,210);land.rotateX(-PI/2)
 let pts=land.attributes.position,colors=[]
 for(let i=0;i<pts.count;i++){let x=pts.getX(i),z=pts.getZ(i),y=H(x,z);pts.setY(i,y);let path=abs(x-4*sin((z-60)*.067))<3||abs(z-36-6*cos(x*.08))<3;new T.Color(y<.83?0xffda81:path?0xe8a15f:sin(x*.12+z*.16)+cos(z*.27)>.2?0x91da38:0x36ba63).multiplyScalar(.84+rand()*.16).toArray(colors,i*3)}
@@ -200,9 +212,9 @@ sun.shadow.bias=-.00035;sun.shadow.normalBias=.045;scene.add(sun.target)
 
 let bounce=new T.DirectionalLight(0xffefdc,1.13);bounce.position.set(4,4,8);scene.add(bounce)
 const atmosphere={value:0}
-let sky=mesh(new T.SphereGeometry(420,36,20),new T.ShaderMaterial({uniforms:{time:atmosphere},side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`
+let sky=mesh(new T.SphereGeometry(420,36,20),new T.ShaderMaterial({uniforms:{time:atmosphere,day},side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`
 varying vec3 v;
-uniform float time;
+uniform float time;uniform float day;
 float hash(vec2 p){
  vec3 q=fract(vec3(p.xyx)*vec3(.1031,.103,.0973));q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float noise(vec2 p){vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);
@@ -219,7 +231,7 @@ void main(){
  vec3 col=mix(zen,tint,cloud*.94);
  col+=vec3(.49,.24,.1)*pow(s,11.)+vec3(.65,.44,.23)*pow(s,95.);
  col=mix(col,vec3(1.,.98,.79),smoothstep(.99922,.99943,s));
- gl_FragColor=vec4(col,1.);
+ vec3 blue=mix(vec3(.89,.98,1.),vec3(.175,.76,.945),smoothstep(-.04,.56,h));col=mix(col,mix(blue,vec3(.99,.99,1.),cloud*.87),day);gl_FragColor=vec4(col,1.);
 }`}))
 let dustGeo=new T.BufferGeometry,cloud=[]
 for(let i=0;i<500;i++)cloud.push((rng()-.5)*56,rng()*15,(rng()-.5)*56)
@@ -315,11 +327,11 @@ for(let i=0;i<3600;i++){
 for(let i=0;i<150;i++){let a=i*2.4,h=22+rand()*62;put(4,0x557fb3,195*cos(a),-6,195*sin(a),21,h*.69,24);rand()}
 const riverTime={value:0}
 
-const mirrorCam=cam.clone(),mirrorRT=new T.WebGLRenderTarget(480,270),mirrorMatrix=new T.Matrix4(),mirrorAmount={value:0}
+const mirrorCam=cam.clone(),mirrorRT=new T.WebGLRenderTarget(768,432),mirrorMatrix=new T.Matrix4(),mirrorAmount={value:0}
 let reflectTick=0
 function reflectRiver(){
  let d=abs(cam.position.x-river(cam.position.z))
- mirrorAmount.value=1-T.MathUtils.smoothstep(d,12,25)
+ mirrorAmount.value=day.value+(1.-day.value)*(1-T.MathUtils.smoothstep(d,12,25))
  if(!mirrorAmount.value||cam.position.y<=0)return
  if((reflectTick++%2)&&running)return
  let forward=cam.getWorldDirection(new V());forward.y*=-1
@@ -331,10 +343,10 @@ function reflectRiver(){
  r.setRenderTarget(mirrorRT);r.render(scene,mirrorCam);r.setRenderTarget(null)
  r.clippingPlanes=[];water.visible=true
 }
-let waterMat=new T.ShaderMaterial({uniforms:{clock:riverTime,reflectMap:{value:mirrorRT.texture},reflectVP:{value:mirrorMatrix},amount:mirrorAmount},vertexShader:`
+let waterMat=new T.ShaderMaterial({uniforms:{clock:riverTime,reflectMap:{value:mirrorRT.texture},reflectVP:{value:mirrorMatrix},amount:mirrorAmount,day},vertexShader:`
 varying vec3 w;
 void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,fragmentShader:`
-varying vec3 w;uniform float clock;uniform sampler2D reflectMap;uniform mat4 reflectVP;uniform float amount;
+varying vec3 w;uniform float clock;uniform sampler2D reflectMap;uniform mat4 reflectVP;uniform float amount;uniform float day;
 void main(){
 vec2 q=w.xz;float edge=abs(q.x-32.-16.*sin(.047*q.y));
 
@@ -349,7 +361,7 @@ vec3 sky=mix(vec3(.082,.15,.25),vec3(1.,.52,.37),skyMix);
 vec3 col=mix(vec3(.016,.34,.42),vec3(.31,.83,.71),shore*.86+.078*a+.09);
 
 vec4 rc=reflectVP*vec4(w,1.);
-vec2 uv=.5+.5*rc.xy/max(.001,rc.w)+vec2(a,b)*vec2(.008,.021);
+vec2 uv=.5+.5*rc.xy/max(.001,rc.w)+vec2(a,b)*mix(vec2(.008,.021),vec2(.003,.009),day);
 vec3 reflected=pow(max(texture2D(reflectMap,clamp(uv,.002,.998)).rgb,vec3(.0)),vec3(.67));
 col=mix(col,mix(sky,reflected,amount*.85),.12+.48*fres);
 float flowLine=sin(edge*5.3+.68*sin(w.z*1.8+clock)+.42*b-clock*1.6);
@@ -361,6 +373,8 @@ float glint=pow(max(dot(R,normalize(vec3(.34,.19,-.94))),0.),135.);
 col+=vec3(.75,.51,.27)*glint;
 col+=.16*vec3(.45,.99,1.)*smoothstep(.78,.91,a)*shore;
 col+=vec3(.24,.31,.29)*smoothstep(.935,1.,shore)*smoothstep(.38,.71,b+.25*a);
+reflected=pow(max(texture2D(reflectMap,clamp(uv+vec2(.001,.006)*sin(w.z*13.+clock*2.+sin(w.x*2.)),.002,.998)).rgb,vec3(0.)),vec3(.69));vec3 lake=mix(vec3(.025,.31,.44),reflected,.52+.38*fres)+vec3(.02,.08,.095)+glitter*.29;
+col=mix(col,lake,day);
 gl_FragColor=vec4(mix(col,vec3(.71,.54,.71),smoothstep(34.,130.,distance(cameraPosition,w))),1.);
 }`})
 water.material=waterMat
@@ -546,13 +560,70 @@ for(let j=0;j<9;j++){
 }
 for(let j=0;j<34;j++){
  let x=(j%2?1:-1)*(36+abs(45*sin(j*13.54))),z=95-j*6.5,h=14+29*(.5+.5*sin(j*3.7))
- put(12,0x624169,x,1,z,9,h,9)
+ if(x< -16&&z< -90)continue;put(12,0x624169,x,1,z,9,h,9)
  put(12,0x8b5c74,x+3,h*.55,z,6,h*.55,6)
  crown(x+3,h*1.085,z,5);put(4,0x536a44,x+3,h*1.085,z,5.9,1.6,6)
 }
 
 
 // Bake the forest floor once, using actual trunk locations.
+// Clear old jungle props and collision volumes within the new basin.
+for(const k in batches)batches[k]=batches[k].filter(([mat])=>basin(mat.elements[12],mat.elements[14])>69&&hypot(mat.elements[12]+68,mat.elements[14]-25)>12)
+for(const list of [trees,walls,anchors])for(let i=list.length-1;i>=0;i--)if(hypot(list[i].x+68,list[i].z-25)<12||basin(list[i].x,list[i].z)<69)list.splice(i,1)
+let seedLake=709
+function roll(){seedLake=seedLake*16807%2147483647;return seedLake/2147483647}
+function grove(x,z,h){
+ let y=H(x,z)
+ if(y<.62||hypot(x+68,z-15)<18)return
+ trees.push({x,z,w:h*.068,h:y+h})
+ let base=new V(x,y-.3,z),fork=new V(x+h*.06,y+h*.44,z)
+ beam(base,fork,h*.082,0x674436)
+ for(let j=0;j<4;j++){
+  let a=j*2.4+x,q=new V(x+cos(a)*h*.23,y+h*(.68+roll()*.22),z+sin(a)*h*.23)
+  beam(fork,q,h*.044,0x654633)
+  if(!j)anchors.push(q)
+  let w=h*(.29+.085*roll())
+  put(4,0x326e47,q.x,q.y,q.z,w,w*.9,w,a);for(let j=0;j<6;j++)put(4,j<3?0x498343:0x74ac42,q.x+cos(j*2.4)*w*.63,q.y+w*(j*.12-.14),q.z+sin(j*2.4)*w*.63,w*.65,w*.61,w*.63,j)
+  for(let k=0;k<8;k++){
+   let b=k*2.4,l=k/8
+   put(11,k<3?0x258352:k<6?0x67b73d:0xb3dc49,q.x+cos(b)*w*.72,q.y+w*(l*1.35-.45),q.z+sin(b)*w*.72,w*.99,w*.93,w,b,.3)
+  }
+ }
+}
+for(let i=0;i<77;i++){
+ let a=roll()*6.28,d=41+roll()*26,x=-94+cos(a)*d/.91,z=-46+sin(a)*d
+ if(z> -20&&abs(x+94)<19)continue
+ grove(x,z,5+roll()*8)
+}
+grove(-101,-51,8);grove(-109,-48,6)
+for(let i=0;i<18;i++){
+ let x=-205+i*14,z=-164-roll()*25
+ put(12,0x718dad,x,2,z,19+roll()*18,9+roll()*23,21,i)
+}
+for(let i=0;i<21;i++){
+ let a=i*.299,x=-105+cos(a)*6.3,z=-50+sin(a)*6.3
+ put(12,0x65757c,x,1.15,z,1.65,3.1,1.62,a)
+}
+for(let i=0;i<16;i++){
+ let z=-4-i*.64
+ put(8,0xb98754,-85,1.16,z,1.69,.11,.306)
+ if(i%5===0)for(let s of [-1,1])put(2,0x815431,-85+s*1.54,.49,z,.14,1.42,.14)
+}
+const meadow=new T.InstancedMesh(new T.PlaneGeometry(.095,1).translate(0,.5,0),new T.MeshLambertMaterial({side:T.DoubleSide}),28000)
+let blades=0
+for(let i=0;i<28000;i++){
+ let x=-94+(roll()-.5)*44,z=-13+roll()*25,y=H(x,z)
+ if(y<.19||abs(x+85)<1.85&&z< -3)continue
+ let h=.17+.31*roll()+.095*sin(x*2+z)
+ dummy.position.set(x,y-.066,z);dummy.rotation.set(roll()-.5,roll()*PI,roll()-.5);dummy.scale.set(.6+roll(),h,1);dummy.updateMatrix()
+ meadow.setMatrixAt(blades,dummy.matrix);meadow.setColorAt(blades++,new T.Color(0x459a1d).lerp(new T.Color(0xa1d733),roll()))
+}
+meadow.count=blades;meadow.receiveShadow=true;scene.add(meadow)
+meadow.material.onBeforeCompile=s=>{
+ s.uniforms.wind=breeze
+ s.vertexShader='uniform float wind;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.x*=1.-uv.y*.98;transformed.x+=uv.y*uv.y*(.16+.078*sin(wind*2.+instanceMatrix[3].z*.91+instanceMatrix[3].x*.38));')
+}
+
 const shadeGrid=new Float32Array(pts.count)
 for(const tree of trees){
  let cx=Math.round((tree.x+175)*.6),cz=Math.round((tree.z+175)*.6)
@@ -570,7 +641,7 @@ for(let i=0;i<pts.count;i++){
  c.lerp(new T.Color(0xd88b4d),blend((4.4-d+.45*wave)/2.4))
  c.lerp(new T.Color(0xffcf80),blend((1.52-y+.18*wave)/1.15))
  c.multiplyScalar(1-.79*shadeGrid[i]);c.b+=shadeGrid[i]*.04
- land.attributes.color.setXYZ(i,c.r,c.g,c.b)
+ c.lerp(new T.Color(0x67b12b).lerp(new T.Color(0x287a3d),.37+.16*wave).multiplyScalar(1-.73*shadeGrid[i]),daylight(x,z));land.attributes.color.setXYZ(i,c.r,c.g,c.b)
 }
 // Share terrain data across independently culled 70-unit sectors.
 scene.remove(terrain)
@@ -618,7 +689,7 @@ let cluster=new T.BufferGeometry,arr=[],berry=new T.IcosahedronGeometry(.185,1).
 for(let j=0;j<11;j++)for(let i=0;i<berry.count;i++)arr.push(berry.getX(i)+cos(j*2.4)*.34*(1-j*.085),berry.getY(i)+.45-.09*j,berry.getZ(i)+sin(j*2.4)*.34*(1-j*.085))
 cluster.setAttribute('position',new T.Float32BufferAttribute(arr,3));cluster.computeVertexNormals()
 let purple=new T.MeshStandardMaterial({color:0xa72df9,emissive:0x410477,roughness:.25})
-for(let i=0;i<185;i++){let x=i<25?2*sin(i*.74):rand()*274-137,z=i<25?55-i*6:rand()*274-137;let f=mesh(cluster,purple);f.position.set(x,floor(x,z)+1,z);if(i>=25&&hypot(x,z-60)<8)f.position.set(-23-i%6,floor(-23-i%6,z)+1,z);fruit.push(f)}
+for(let i=0;i<185;i++){let x=i<25?2*sin(i*.74):rand()*274-137,z=i<25?55-i*6:rand()*274-137;if(hypot(x+68,z-21)<10)x=-47;if(basin(x,z)<39&&x< -54)x=-47;let f=mesh(cluster,purple);f.position.set(x,floor(x,z)+1,z);if(i>=25&&hypot(x,z-60)<8)f.position.set(-23-i%6,floor(-23-i%6,z)+1,z);fruit.push(f)}
 for(let i=-5;i<=5;i++){let f=mesh(cluster,purple);f.position.set(i*3,deck(i*3)+1,32);f.userData.high=true;fruit.push(f)}
 
 let caps=new T.InstancedMesh(shapes[4],new T.MeshStandardMaterial({color:0x83df39}),fruit.length*2)
@@ -632,7 +703,7 @@ function grapeLeaves(){
  }}
  caps.count=i;caps.instanceMatrix.needsUpdate=true
 }
-for(let [n,x,z] of [['Fox',5,36],['Raccoon',-7,14],['Boar',-4,-20],['Hyena',4,-58],['Eagle',12,4],['Snake',-22,46],['Shadow',0,-98]]){
+for(let [n,x,z] of [['Fox',5,36],['Raccoon',-7,14],['Boar',-4,-20],['Hyena',4,-58],['Eagle',12,4],['Snake',-22,46],['Boar',-68,6],['Hyena',-64,8],['Shadow',0,-98]]){
  let big=n==='Shadow',g=actor(n,x,z,big?2.5:1.4);g.position.y=floor(x,z);foes.push({g,big,hp:big?6:2})}
 let beacon=mesh(shapes[2],new T.MeshBasicMaterial({color:0xffcf38,transparent:true,opacity:.51}));beacon.scale.set(.84,36,.84);beacon.position.set(0,36,-106)
 let rope=mesh(shapes[2],new T.MeshBasicMaterial({color:0x9fff42})),ring=mesh(new T.RingGeometry(.86,1,60),new T.MeshBasicMaterial({color:0xffd539,side:T.DoubleSide})),shade=mesh(new T.PlaneGeometry(2.7,2.7),new T.MeshBasicMaterial({map:surface(64,64,g=>{let a=g.createRadialGradient(32,32,0,32,32,32);a.addColorStop(0,"white");a.addColorStop(1,"transparent");g.fillStyle=a;g.fillRect(0,0,64,64)}),color:0x251442,transparent:true,opacity:.62,depthWrite:false}))
@@ -724,7 +795,7 @@ onkeydown=e=>{
  if(!running||e.repeat)return
  let k=e.code;keys[k]=true;e.preventDefault()
  if(k==='KeyM'&&volume){muted=!muted;volume.gain.value=muted?0:.17;say(muted?'Sound off':'Sound on')}
- if(k==='KeyT'&&!ended){p.set(0,32,121);vel.set(0,0,0);yaw=0;pitch=.27;ground=true;anchor=null;flight=glideBlend=blendSwing=0;gliding=false;hero.rotation.y=0;say('Back at the ridge')}
+ if(k==='KeyB'&&!ended)startDuel();if(k==='KeyL'&&!ended)visitLake();if(k==='KeyT'&&!ended){p.set(0,32,121);vel.set(0,0,0);yaw=0;pitch=.27;ground=true;anchor=null;flight=glideBlend=blendSwing=0;gliding=false;hero.rotation.y=0;say('Back at the ridge')}
  if(k==='KeyP'||k==='Escape')pause()
  if(k==='Space'&&ground){vel.y=10;ground=false}
  if(k==='KeyE'&&!anchor){pick();if(target){anchor=target;lengthR=p.distanceTo(anchor);ground=false;vel.copy(anchor).sub(p);vel.y=0;vel.normalize().multiplyScalar(15);vel.y=6}else say('Face a closer branch')}
@@ -785,6 +856,90 @@ function drawBlooms(dotBloom){
  }
 }
 
+const shrinePoint=new V(-68,3,9),guards=foes.filter(f=>f.g.position.x===-68||f.g.position.x===-64)
+for(const f of guards){f.hp=6;f.guard=true}
+const boundary=mesh(new T.RingGeometry(5.82,6,80),new T.MeshBasicMaterial({color:0xff623e,side:T.DoubleSide}))
+boundary.rotation.x=-PI/2;boundary.position.copy(shrinePoint);boundary.position.y+=.1
+const relic=mesh(new T.OctahedronGeometry(.85),new T.MeshStandardMaterial({color:0xb4ff35,emissive:0x59c313,flatShading:true}))
+relic.position.copy(shrinePoint)
+let captured=false,holdTime=0,fireAt=0,novaAt=0,firingUntil=0,handSide=1
+const shots=[],flashes=[]
+function ringFlash(q,radius){
+ const o=mesh(new T.IcosahedronGeometry(1,1),new T.MeshBasicMaterial({color:0x96ff3a,transparent:true,opacity:.6,depthWrite:false,wireframe:true}))
+ o.position.copy(q);flashes.push({o,radius,born:t})
+}
+function recycle(o){scene.remove(o);o.geometry.dispose();o.material.dispose()}
+function lockTarget(){
+ let best=null,score=0
+ for(let f of foes)if(f.hp>0){
+  const d=f.g.position.clone().sub(p),dist=d.length()
+  if(dist>44||dist<.01)continue
+  const v=(-sin(yaw)*d.x-cos(yaw)*d.z)/max(.01,hypot(d.x,d.z))
+  if(v<(dist<6?.44:.91))continue
+  let s=v-.004*dist
+  if(s>score){best=f;score=s}
+ }
+ return best
+}
+function shoot(big){
+ if(anchor||t<fireAt||big&&t<novaAt)return
+ if(big)novaAt=t+4
+ fireAt=t+(big?.53:.23);firingUntil=t+.33;handSide*=-1
+ hero.rotation.y=yaw
+ const aim=lockTarget(),size=big?.54:.21
+ const o=mesh(new T.IcosahedronGeometry(size,1),new T.MeshBasicMaterial({color:0xe4ff98}))
+ const glow=new T.Mesh(new T.IcosahedronGeometry(size*1.65,1),new T.MeshBasicMaterial({color:0x68ff00,opacity:.58,transparent:true,depthWrite:false}))
+ o.add(glow);const trail=new T.Mesh(new T.ConeGeometry(size*.9,big?3:1.55,8),new T.MeshBasicMaterial({color:0x90ff22,transparent:true,opacity:.74,depthWrite:false}));trail.rotation.x=-PI/2;trail.position.z=big?-1.5:-.77;o.add(trail)
+ o.position.copy(p).add(new V(.64*handSide*cos(yaw)-sin(yaw),1.37,-.64*handSide*sin(yaw)-cos(yaw)))
+ const dir=aim?aim.g.position.clone().add(new V(0,aim.big?2:1,0)).sub(o.position).normalize():new V(-sin(yaw)*cos(pitch),-sin(pitch),-cos(yaw)*cos(pitch))
+ shots.push({o,dir,big,born:t,aim})
+ tone(big?270:680,big?48:210,.21,.15)
+}
+function bursts(dt){
+ if(keys.KeyX||keys.Mouse2)shoot(true)
+ if(keys.KeyC||keys.Mouse0)shoot(false)
+ if(t<firingUntil)hero.rotation.y=yaw
+ for(let i=shots.length-1;i>=0;i--){
+  const {o,dir,big,born,aim}=shots[i],q=o.position
+  if(aim?.hp>0&&q.distanceTo(aim.g.position)>1.3)dir.lerp(aim.g.position.clone().add(new V(0,aim.big?2:1,0)).sub(q).normalize(),min(1,dt*12)).normalize()
+  o.lookAt(q.clone().add(dir));q.addScaledVector(dir,dt*(big?32:52))
+  const hit=foes.find(f=>f.hp>0&&hypot(q.x-f.g.position.x,q.z-f.g.position.z)<(f.big?2:1.15)&&abs(q.y-f.g.position.y-(f.big?2:1))<(f.big?2.5:1.5))
+  if(!hit&&q.y>floor(q.x,q.z)&&t-born<1.2)continue
+  ringFlash(q,big?5:1.1)
+  for(const f of foes)if(f.hp>0&&(f===hit||big&&f.g.position.distanceTo(q)<5.5)){
+   if(f.big&&total<15){say('Collect 15 grapes to break the shield');continue}
+   f.hp-=big?4:1
+   if(f.hp<=0){f.marker.visible=f.fill.visible=f.g.visible=false;if(f.big){ended=true;$('#story').textContent='Shadow defeated! '+total+' grapes collected.';pause()}}
+   else for(const m of f.g.children)m.material.emissive.setHex(0x599412)
+   f.flare=t+.09
+  }
+  recycle(o.children[1]);recycle(o.children[0]);recycle(o);shots.splice(i,1)
+ }
+ for(const f of foes)if(f.flare&&f.flare<t){for(const m of f.g.children)m.material.emissive.setHex(0);f.flare=0}
+ for(let i=flashes.length-1;i>=0;i--){
+  const {o,radius,born}=flashes[i],u=(t-born)/.31
+  if(u>1){recycle(o);flashes.splice(i,1);continue}
+  o.scale.setScalar(radius*Math.sqrt(u));o.material.opacity=.8*(1-u)
+ }
+ relic.rotation.y=t*1.8;relic.position.y=5+.23*sin(3*t)
+ const inside=p.distanceTo(shrinePoint)<6,contest=guards.some(f=>f.hp>0)
+ if(!captured&&inside&&!contest){
+  holdTime+=dt
+  if(holdTime>=3){captured=true;energy+=5;total+=5;power=max(power,12);boundary.material.color.setHex(0x37ffbd);ringFlash(relic.position,6);bell(5);say('Captured! +5 grapes • Super Grapo')}
+ }
+ if(!inside&&!captured)holdTime=0
+ const tag=$('#capture')
+ tag.hidden=p.distanceTo(shrinePoint)>29
+ tag.textContent=captured?'RELIC SECURED':contest?'JADE RELIC   /   '+guards.filter(f=>f.hp>0).length+' GUARDS':inside?'CAPTURING   '+Math.floor(100*holdTime/3)+'%':'STAND IN THE CIRCLE'
+}
+function startDuel(){
+ visitLake();p.set(-68,floor(-68,25),25);pitch=.34;keys={};say('Hold C to fire   •   X for a blast')
+}
+$('#duel').onclick=()=>{if(ended)return location.reload();$('button').click();startDuel()}
+r.domElement.addEventListener('mousedown',e=>{if(running)keys['Mouse'+e.button]=true})
+window.addEventListener('mouseup',e=>keys['Mouse'+e.button]=false)
+r.domElement.oncontextmenu=e=>e.preventDefault()
+
 function step(dt){
  t+=dt;cd-=dt;if(dash>0&&dash<=dt){vel.x*=.26;vel.z*=.26}dash-=dt;power-=dt;hurt-=dt;slam-=dt
  yaw+=((keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0))*dt*2.3
@@ -800,7 +955,7 @@ function step(dt){
  if(p.y>anchor.y-.7||vel.length()<2)release()}
  p.x=clamp(p.x,-147,147);p.z=clamp(p.z,-147,147)
  for(let b of near()){let u=p.x-b.x,w=p.z-b.z,d=hypot(u,w)||.01,R=b.w+.65;if(d<R&&p.y<b.h){p.x=b.x+R*u/d;p.z=b.z+R*w/d}}
- let h=floor(p.x,p.z);if(onBridge(p.x,p.y,p.z))h=max(h,deck(p.x));if(ground&&p.y-h<.22&&vel.y<=0&&!anchor)p.y=h;if(!ground&&p.y<=h+.015&&vel.y< -4)landing=1;ground=p.y<=h+.015&&vel.y<=0;if(ground){p.y=h;vel.y=0}bloomStep();
+ let h=floor(p.x,p.z);if(abs(p.x+85)<1.72&&p.z< -3.68&&p.z> -13.94)h=max(1.27,h);if(onBridge(p.x,p.y,p.z))h=max(h,deck(p.x));if(ground&&p.y-h<.22&&vel.y<=0&&!anchor)p.y=h;if(!ground&&p.y<=h+.015&&vel.y< -4)landing=1;ground=p.y<=h+.015&&vel.y<=0;if(ground){p.y=h;vel.y=0}bloomStep();
  let speedNow=hypot(vel.x,vel.z)
  if(speedNow>.5){let a=Math.atan2(-vel.x,-vel.z)-hero.rotation.y;hero.rotation.y+=Math.atan2(sin(a),cos(a))*min(1,dt*15)}
  let turn=Math.atan2(sin(Math.atan2(-vel.x,-vel.z)-hero.rotation.y),cos(Math.atan2(-vel.x,-vel.z)-hero.rotation.y))
@@ -810,7 +965,7 @@ function step(dt){
  gait+=dt*min(16,speedNow*1.65);landing=max(0,landing-5*dt);blendSwing+=(Number(!!anchor)-blendSwing)*min(1,dt*17)
  shade.position.set(p.x,h+.12,p.z);shade.visible=h>0;shade.position.y=h+.09;shade.scale.setScalar(.9/(1+.22*(p.y-h)))
  for(let f of fruit)if(!f.userData.taken){let q=f.position,d=hypot(q.x-p.x,q.z-p.z);f.visible=d<32;if(d<40){q.y=(f.userData.high?deck(q.x):floor(q.x,q.z))+1.1+.18*sin(t*3+q.z);f.rotation.y=t;if(d<(power>0?6:1.9)&&abs(q.y-p.y)<3){f.userData.taken=true;f.visible=false;tone(580,920,.24,.25);total++;energy++;if(energy===5)say('R • Super Grapo ready')}}}
- for(const f of foes)if(f.hp>0){fight(f,dt);if(ended)return}
+ bursts(dt);if(ended)return;for(const f of foes)if(f.hp>0){if(f.guard&&p.distanceTo(shrinePoint)>26&&f.phase==="hunt")continue;fight(f,dt);if(ended)return}
 }
 const patterns={
  Fox:['Pounce',.65,2.2,4],Raccoon:['Leap',.8,2.4,4],Hyena:['Rush',.6,2.3,5],
@@ -837,7 +992,7 @@ function contour(m,b,r){
 function fight(f,dt){
  const g=f.g,q=g.position,x=p.x-q.x,z=p.z-q.z,d=hypot(x,z),bird=g.name==='Eagle',snake=g.name==='Snake'
  g.visible=d<48
- if(f.phase==='hunt'&&d>19)return
+ if(f.phase==='hunt'&&d>(f.guard?22:19))return
  f.clock+=dt
  let stride=0,lift=0,tilt=0,arms=0
  if(f.phase==='hunt'){
@@ -1031,7 +1186,7 @@ function pose(time){
  l.hand.rotation.x=-.12*run-.09*breath
  l.shoulder.rotation.z+=(l.s*1.24-l.shoulder.rotation.z)*glideBlend
  l.shoulder.rotation.x*=1-glideBlend
- l.elbow.rotation.x*=1-glideBlend
+ l.elbow.rotation.x*=1-glideBlend; if(t<firingUntil&&l.s===handSide&&!anchor){l.shoulder.rotation.x=1.45-pitch;l.shoulder.rotation.z=-l.s*.19;l.elbow.rotation.x=.22}
  }
 }
 
@@ -1053,7 +1208,19 @@ function impact(age){
  }
  sparks.instanceMatrix.needsUpdate=true
 }
+function visitLake(){
+ p.set(-94,floor(-94,-2),-2);vel.set(0,0,0);yaw=0;pitch=.048;ground=true;anchor=null;flight=glideBlend=blendSwing=0;gliding=false;hero.rotation.y=0;cam.fov=54;until=0
+}
+$('#lake').onclick=()=>{if(ended)return location.reload();$('button').click();visitLake()}
+const hemi=scene.children.find(o=>o.isHemisphereLight)
 function render(){
+ day.value=daylight(p.x,p.z)
+ scene.fog.color.set(0xc18dbc).lerp(new T.Color(0xa3ddf6),day.value)
+ scene.fog.density=.009-.001*day.value
+ sun.color.set(0xffb26a).lerp(new T.Color(0xfff4d5),day.value)
+ hemi.color.set(0xffdfea).lerp(new T.Color(0xc6eaff),day.value)
+ hemi.groundColor.set(0xc09aea).lerp(new T.Color(0x90ac83),day.value)
+
  if(!t)shade.position.set(p.x,p.y+.07,p.z);let moment=performance.now()*.001;if(studio)showPose(previewDelta)
  flutter(moment)
  pose(moment)
@@ -1061,9 +1228,13 @@ function render(){
  else if(!running&&!t){hero.rotation.y=PI+.48+.11*sin(moment*.92);cam.position.set(2.04,p.y+1.72,124.22);cam.lookAt(-1.27,p.y+1.32,121)}
  else{
  let angle=pitch+.025*glideBlend,center=p.clone().add(new V(0,1.55,0)),dir=new V(sin(yaw)*cos(angle),sin(angle),cos(yaw)*cos(angle)),distance=anchor?10:7+glideBlend*2+min(3,flight*abs(vel.y)*.14)
+ if(day.value&&!anchor){
+ let offset=day.value*(1-flight);const side=1.35*(1-T.MathUtils.smoothstep(p.distanceTo(shrinePoint),17,25));center.x+=side*cos(yaw);center.z-=side*sin(yaw)
+ distance-=2.2*offset;center.x+=.68*offset*cos(yaw);center.z-=.68*offset*sin(yaw);center.y+=.23*offset
+ }
  for(let b of near()){let x=b.x-p.x,z=b.z-p.z,d=x*sin(yaw)+z*cos(yaw);if(d>0&&abs(x*cos(yaw)-z*sin(yaw))<b.w+.3)distance=min(distance,max(1.1,d/cos(pitch)-b.w-.4))}
  for(let j=.5;j<distance;j+=.22){let v=center.clone().addScaledVector(dir,j);if(abs(v.z-32)<2.25&&abs(v.x)<26&&abs(v.y-deck(v.x))<.42){distance=max(.75,j-.32);break}}cam.position.copy(center).addScaledVector(dir,distance);cam.position.y=max(cam.position.y,floor(cam.position.x,cam.position.z)+.6);cam.lookAt(center);cam.updateMatrixWorld()
- cam.fov+=(dash>0?84-cam.fov:66-cam.fov)*.18;cam.updateProjectionMatrix()
+ cam.fov+=(dash>0?84-cam.fov:66-12*day.value-cam.fov)*.18;cam.updateProjectionMatrix()
  pick();let a=anchor||target,aim=$('#aim');aim.hidden=!a||gliding
  if(a){let pos=a.clone().project(cam);aim.hidden=gliding||pos.z>1;pos.y=clamp(pos.y,-.88,.88);pos.x=clamp(pos.x,-.9,.9);aim.style.left=(pos.x+1)*50+'%';aim.style.top=(1-pos.y)*50+'%'}
  rope.visible=!!anchor
@@ -1071,10 +1242,12 @@ function render(){
  let age=t-(ring.userData.start??-9);impact(age);ring.visible=age<.45;ring.material.transparent=true;ring.material.depthWrite=false;ring.material.opacity=1-blend((age-.17)/.28);
  if(!studio&&age<.23){cam.position.y+=.115*sin(age*79)*(1-age/.23);cam.updateMatrixWorld()}ring.scale.setScalar(max(.01,age*(power>0?32:19)))
  aura.visible=power>0||dash>0||hurt>1.1;aura.position.copy(center);aura.material.color.setHex(hurt>1.1?0xff283f:0xb955ff)
- $('#region').textContent=p.z>90?'SUNSET RIDGE':onBridge(p.x,p.y,p.z)?'SUNBIRD CROSSING':p.distanceTo(falls.position)<32?'JADE RAPIDS':p.z< -75?'THE SHADOW GATE':abs(p.x-river(p.z))<9?'JADE RIVER':p.x< -35?'ORCHID RUINS':p.x>50?'EASTERN HIGHLANDS':'EMERALD GROVE'
+ $('#region').textContent=day.value>.6?'JADE LAGOON':p.z>90?'SUNSET RIDGE':onBridge(p.x,p.y,p.z)?'SUNBIRD CROSSING':p.distanceTo(falls.position)<32?'JADE RAPIDS':p.z< -75?'THE SHADOW GATE':abs(p.x-river(p.z))<9?'JADE RIVER':p.x< -35?'ORCHID RUINS':p.x>50?'EASTERN HIGHLANDS':'EMERALD GROVE'
+ let focus=lockTarget(),mark=$('#focus');mark.hidden=!focus
+ if(focus){let v=focus.g.position.clone().add(new V(0,focus.big?2:1,0)).project(cam);mark.hidden=v.z>1;mark.style.left=(50+50*v.x)+'%';mark.style.top=(50-50*v.y)+'%'}
  battleHUD();$('#hp').value=health;$('#score').textContent=total+' grapes   •   '+(total>=15?'Defeat Shadow':'Goal 15')
  $('#hint').textContent=t<until?msg:gliding?'Steer with WASD   /   '+points+' of 5 sky rings   /   Release Space to dive':lookout(p.x,p.z)?'Sprint forward and hold Space at the edge':anchor?'Release E to launch':t<until?msg:target?'Hold E to swing':'Face a nearby tree'
- let bar=[['Q','Dash',cd>0?cd.toFixed(1):''],['F','Smash',slam>0?slam.toFixed(1):''],['R','Super Grapo',power>0?Math.ceil(power)+'s':energy>=5?'READY':energy+'/5'],['P','Pause','']].map(([k,name,value])=>'<div><kbd>'+k+'</kbd>'+name+' <b>'+value+'</b></div>').join('')
+ let bar=[['C','Bolt',''],['X','Blast',novaAt>t?(novaAt-t).toFixed(1):''],['Q','Dash',cd>0?cd.toFixed(1):''],['F','Smash',slam>0?slam.toFixed(1):''],['R','Super Grapo',power>0?Math.ceil(power)+'s':energy>=5?'READY':energy+'/5'],['P','Pause','']].map(([k,name,value])=>'<div><kbd>'+k+'</kbd>'+name+' <b>'+value+'</b></div>').join('')
  if(bar!==window.lastBar){$('footer').innerHTML=bar;window.lastBar=bar}
  radar.clearRect(0,0,142,142)
  function dot(q,color,size){let x=q.x-p.x,z=q.z-p.z,d=max(80,hypot(x,z));radar.fillStyle=color;radar.beginPath();radar.arc(71+61*(x*cos(yaw)-z*sin(yaw))/d,71+61*(x*sin(yaw)+z*cos(yaw))/d,size,0,7);radar.fill()}
