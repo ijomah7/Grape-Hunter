@@ -1,3 +1,3 @@
-# Grape Hunter v0.5
+# Grape Hunter v0.6 — Canopy
 
-Self-contained playable snapshot. Download index.html and open it in a WebGL-enabled desktop browser. WASD to move, Shift to sprint, hold Space to glide, E to swing, Q to dash, F to smash, R for Super Grapo and T to return to the ridge.
+Open index.html in a desktop WebGL browser. Move with WASD, sprint with Shift, hold Space to glide, E to swing, Q to dodge, F to smash, R for Super Grapo and T to return to the ridge.
